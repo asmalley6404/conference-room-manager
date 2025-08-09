@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width">
+
+        <!-- http://getbootstrap.com/docs/5.3/ -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+
+        <!-- https://favicon.io/emoji-favicons/money-bag/ -->
+        <link href="/static/favicon.ico" rel="icon">
+
+        <link href="/static/styles.css" rel="stylesheet">
+
+        <title>HBS Conference Rooms {% block title %}{% endblock %}</title>
+
+    </head>
+
+    <body>
+
+<nav class="bg-light border navbar navbar-expand-md navbar-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/"><span>HBS Conference Rooms</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+            <ul class="navbar-nav me-auto mt-2">
+                {% for building, rooms in menu.items() %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown{{ loop.index }}" role="button">
+                        {{ building }}
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown{{ loop.index }}">
+                        {% for room in rooms %}
+                        <li>
+                            <a class="dropdown-item" href="/room/{{ room.room_id }}">
+                                Room {{ room.room_number }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+        {% if get_flashed_messages() %}
+            <header>
+                <div class="alert alert-primary mb-0 text-center" role="alert">
+                    {{ get_flashed_messages() | join(" ") }}
+                </div>
+            </header>
+        {% endif %}
+
+        <main class="container py-5 text-center">
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="text-center mt-5 mb-4">
+            <p><strong>Notify AVE of any issues that cannot be resolved in either <code>#ave-urgent</code> or <code>#ave-non-urgent</code> in Slack</strong></p>
+        </footer>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const dropdowns = document.querySelectorAll(".navbar .dropdown");
+
+                // Only enable hover behavior on large screens
+                if (window.innerWidth >= 768) {
+                    dropdowns.forEach((dropdown) => {
+                        dropdown.addEventListener("mouseenter", function () {
+                            const menu = this.querySelector(".dropdown-menu");
+                            this.classList.add("show");
+                            menu.classList.add("show");
+                        });
+
+                        dropdown.addEventListener("mouseleave", function () {
+                            const menu = this.querySelector(".dropdown-menu");
+                            this.classList.remove("show");
+                            menu.classList.remove("show");
+                        });
+                    });
+                }
+            });
+        </script>
+
+
+    </body>
+
+</html>

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.venv/
+.env
+
+# VS Code settings
+.vscode/
+
+# OS-generated
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Heroku/Python packaging
+*.egg-info/
+*.egg
+
+# Build artifacts
+dist/
+build/

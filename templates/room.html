@@ -1,0 +1,101 @@
+<!-- templates/room.html -->
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="container mt-4 text-start">
+    <h2 class="text-center mb-4">Devices in Room {{ room.room_number }}</h2>
+
+    {% if devices %}
+    <!-- Table to show all devices in the room -->
+    <form method="POST" action="{{ url_for('delete_devices', room_id=room.id) }}" id="delete-form">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th id="checkbox-col" style="display: none;"></th>
+                    <th>Device Name</th>
+                    <th>IP Address</th>
+                    <th>Hostname</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td style="display: none;" class="checkbox-col">
+                        <input type="checkbox" name="delete_ids" value="{{ device.id }}">
+                    </td>
+                    <td>{{ device.device_name }}</td>
+                    <td>{{ device.ip_address or "—" }}</td>
+                    <td>{{ device.hostname or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-center mt-3">
+            <a href="{{ url_for('add_device', room_id=room.id) }}" class="btn btn-primary me-2" id="add-device-btn">Add Device</a>
+            <button type="button" class="btn btn-secondary" id="remove-device-btn">Remove Device</button>
+            <button type="submit" class="btn btn-danger d-none" id="delete-selected-btn">Delete Permanently</button>
+        </div>
+    </form>
+    {% else %}
+        <p>No devices found for this room.</p>
+        <div class="text-center mt-3">
+            <a href="{{ url_for('add_device', room_id=room.id) }}" class="btn btn-primary">Add Device</a>
+        </div>
+    {% endif %}
+
+    <!-- Add Helpful Links section -->
+    {% if links %}
+    <h3 class="text-center mt-5">Helpful Links</h3>
+    <table class="table text-center" style="border: none;">
+        <tbody>
+            {% for link in links %}
+            <tr style="border: none;">
+                <td style="border: none;">
+                    <a class="btn btn-outline-primary" href="{{ link.file_path }}" target="_blank">
+                        {{ link.button_label }}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if building %}
+    <h3 class="text-center mt-5">Building Network Info</h3>
+    <div class="d-flex justify-content-center">
+        <table class="table w-auto" style="border: none;">
+            <tbody>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Subnet Mask:</strong> {{ building.ipMask }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Gateway:</strong> {{ building.gateway }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Primary DNS:</strong> {{ building.dnsPrimary }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Secondary DNS:</strong> {{ building.dnsSecondary }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Primary NTP Hostname:</strong> {{ building.ntpHostnamePrimary }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Primary NTP IP Address:</strong> {{ building.ntpIPPrimary }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Secondary NTP Hostname:</strong> {{ building.ntpHostnameSecondary }}</td></tr>
+                <tr><td style="border-bottom: 1px solid #ccc;"><strong>Secondary NTP IP Address:</strong> {{ building.ntpIPSecondary }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Add checkbox function for deleting devices -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const removeBtn = document.getElementById("remove-device-btn");
+        const deleteBtn = document.getElementById("delete-selected-btn");
+        const checkboxes = document.querySelectorAll(".checkbox-col");
+        const checkboxHeader = document.getElementById("checkbox-col");
+        const addBtn = document.getElementById("add-device-btn");
+
+        removeBtn?.addEventListener("click", () => {
+            checkboxes.forEach(cb => cb.style.display = "table-cell");
+            checkboxHeader.style.display = "table-cell";
+            removeBtn.classList.add("d-none");
+            addBtn.classList.add("d-none");
+            deleteBtn.classList.remove("d-none");
+        });
+    });
+</script>
+{% endblock %}

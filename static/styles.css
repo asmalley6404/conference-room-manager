@@ -1,0 +1,44 @@
+/* Crimson background for the navbar */
+nav.navbar {
+    background-color: #a41034 !important;
+}
+
+/* White text for brand and nav links */
+nav.navbar .navbar-brand,
+nav.navbar .nav-link,
+nav.navbar .dropdown-toggle {
+    color: #ffffff !important;
+}
+
+/* Styles for dropdown items */
+nav.navbar .dropdown-menu {
+    background-color: #ffffff;
+}
+nav.navbar .dropdown-item {
+    color: #212529 !important; /* Bootstrap default dark text */
+}
+nav.navbar .dropdown-item:hover {
+    background-color: #f8f9fa; /* Bootstrap default hover bg */
+    color: #212529 !important;
+}
+
+/* Mobile navbar toggle icon */
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Fade dropdowns in/out */
+.dropdown-menu {
+    transition: opacity 0.2s ease-in-out;
+    opacity: 0;
+    display: block;
+    visibility: hidden;
+}
+
+.dropdown.show .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
